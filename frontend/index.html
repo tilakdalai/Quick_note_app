@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quick Note</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page">
+
+    <header class="masthead">
+      <h1>Quick Note</h1>
+      <p class="masthead-sub">jot it down before it slips away</p>
+    </header>
+
+    <!-- ---------- Auth screen (shown when logged out) ---------- -->
+    <section id="authScreen" class="auth-card">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-mode="login">Log in</button>
+        <button type="button" class="auth-tab" data-mode="signup">Sign up</button>
+      </div>
+
+      <form id="authForm" class="auth-form">
+        <label class="auth-label" for="usernameInput">Username</label>
+        <input id="usernameInput" type="text" autocomplete="username" placeholder="e.g. tilak" />
+
+        <label class="auth-label" for="passwordInput">Password</label>
+        <input id="passwordInput" type="password" autocomplete="current-password" placeholder="At least 6 characters" />
+
+        <button id="authSubmit" type="submit">
+          <span id="authSubmitLabel">Log in</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+
+      <p id="authError" class="form-error" hidden></p>
+    </section>
+
+    <!-- ---------- Note app (shown when logged in) ---------- -->
+    <div id="appScreen" hidden>
+
+      <div class="user-bar">
+        <span class="user-bar-greeting">Signed in as <strong id="usernameDisplay"></strong></span>
+        <button id="logoutBtn" type="button" class="logout-btn">Log out</button>
+      </div>
+
+      <section class="composer">
+        <textarea
+          id="noteInput"
+          placeholder="Write something worth remembering..."
+          maxlength="2000"
+          rows="4"
+        ></textarea>
+        <div class="composer-row">
+          <span id="charCount" class="char-count">0 / 2000</span>
+          <button id="saveBtn" type="button">
+            <span>Save note</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <p id="formError" class="form-error" hidden></p>
+      </section>
+
+      <section class="notes-section">
+        <div class="notes-heading">
+          <h2>Saved notes</h2>
+          <span id="noteCount" class="note-count">0</span>
+        </div>
+
+        <div id="notesList" class="notes-list"></div>
+
+        <div id="emptyState" class="empty-state">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 2h6l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" stroke-linejoin="round"/>
+            <path d="M9 13h6M9 17h4" stroke-linecap="round"/>
+          </svg>
+          <p>Nothing saved yet. Your first note goes here.</p>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
